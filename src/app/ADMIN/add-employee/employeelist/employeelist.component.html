@@ -1,0 +1,61 @@
+
+
+<mat-toolbar class="px-5 py-3">
+  <span class="px-5 text-uppercase">Employee List</span>
+  <!-- <button mat-raised-button (click)="onCreate()">Add Employee</button> -->
+</mat-toolbar>
+
+<div class="container mt-5">
+    <div class="row">
+
+      <div class="col-md-4">
+        <mat-form-field class="example-full-width" appearance="outline">
+            <mat-label>Search</mat-label>
+            <input matInput   (keyup)="applyFilter($event)" >
+          </mat-form-field>
+    </div>
+    <div class="col-md-8" style="display: flex;align-items: center;justify-content: flex-end;">
+       <i class="fa-solid fa-plus h4" (click)="onCreate()"></i>
+    </div>
+        <div class="col-md-12">
+            <div class="mat-elevation-z8">
+                <table mat-table [dataSource]="dataSource">
+              
+                  <!-- Position Column -->
+                  <ng-container matColumnDef="EmployeeNo">
+                    <th mat-header-cell *matHeaderCellDef>EMPLOYEE NO</th>
+                    <td mat-cell *matCellDef="let element">{{element.EmployeeNo}}  </td>
+                  </ng-container>
+              
+                  <!-- Name Column -->
+                  <ng-container matColumnDef="EName">
+                    <th mat-header-cell *matHeaderCellDef>EMPLOYEE NAME</th>
+                    <td mat-cell *matCellDef="let element">{{element.EName}}  </td>
+                  </ng-container>
+              
+
+                  <ng-container matColumnDef="PhoneNo">
+                    <th mat-header-cell *matHeaderCellDef>PHONE NO</th>
+                    <td mat-cell *matCellDef="let element">{{element.PhoneNo}}  </td>
+                  </ng-container>
+               
+              
+                  <!-- Symbol Column -->
+                  <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>ACTIONS</th>
+                    <td mat-cell *matCellDef="let element">
+                        <button class="btn btn-primary" (click)="onEdit(element.EmployeeNo)"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button class="btn btn-danger" (click)="onCreate()"><i class="fa-solid fa-trash"></i></button>
+                     </td>
+                  </ng-container>
+              
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+              
+                <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+              </div>
+              
+        </div>
+    </div>
+</div>

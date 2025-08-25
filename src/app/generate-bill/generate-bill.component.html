@@ -1,0 +1,116 @@
+<mat-toolbar  class="px-5 py-3">
+    <span class="logo-heading"><img src="../assets/logo.png" class="logo" alt=""> Happy Cup</span>
+    <button class="btn-2" mat-raised-button (click)="logout()">log out</button>
+  </mat-toolbar>
+  <div class="container">
+    <div class="row content">
+        <div class="col-md-10">
+            <div class="row">
+              <div style="font-size: 8px" class="con-box">
+  
+               <h3>BILL NO: {{model.BillNo}}</h3>
+               <h3>DATE: {{ model.Date  | date:"dd-MM-yyyy"}}</h3>
+               <h3>TIME: {{ model.Time }}</h3>
+
+              
+              </div>
+                
+               
+            </div>
+        </div>
+        <div class="col-md-10">
+            <div class="table-wrapper-scroll-y my-custom-scrollbar">
+
+                <table class="table table-bordered table-striped mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col"><i class="fa-solid fa-plus h3 btn btn-1" (click)="AddRow()"></i></th>
+                      <th scope="col">ITEM NAME</th>
+                      <th scope="col">UOM</th>
+                      <th scope="col">QUANTITY</th>
+                      <th scope="col">RATE</th>
+                      <th scope="col">AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let row of model.ItemDet;let i = index;">
+                        <td><i class="fa-solid fa-trash btn btn-danger" (click)="DeleteRow(i)"></i></td>
+                        <td> 
+                          <input type="text" [(ngModel)]="row.ItemName" [typeahead]="ProductDet" container="body" class="form-control"
+                            typeaheadOptionField="ItemName" (typeaheadOnSelect)="onSelectItemName($event,i)" (blur)="onblurItemName($event,i)"  >
+                        </td>
+                        <td>
+                          <input type="text" [(ngModel)]="row.UOM" readonly class="form-control">
+                        </td>
+                        <td>
+                          <input type="text" minlength="0" maxlength="2" [(ngModel)]="row.Quantity" inputmode="numeric" (input)="setTotAmount(i)" class="form-control" pattern="[0-9]*" (keyup.enter)="onEnterKeyPressed()"  (blur)="onblur_Qty($event,i)">
+                        </td>
+                        <td>
+                          <input type="text" [(ngModel)]="row.Rate" readonly class="form-control">            
+                        </td>
+                        <td>
+                          <input type="text" [(ngModel)]="row.Amount" readonly  class="form-control">            
+                        </td>
+                      </tr>
+                  </tbody>
+                </table>
+              
+              </div>
+        </div>
+         <div class="col-md-11">
+           <div class="row footer">
+            <div class="col-md-4 footer-card">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="upi" [(ngModel)]="model.PayementMode" />
+                <label class="form-check-label h6" for="inlineRadio1">UPI</label>
+              </div>
+              
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="cash" [(ngModel)]="model.PayementMode" />
+                <label class="form-check-label h6" for="inlineRadio2">CASH</label>
+              </div>
+              
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="card" [(ngModel)]="model.PayementMode" />
+                <label class="form-check-label h6" for="inlineRadio3">CARD</label>
+              </div>
+              
+              <!-- <mat-radio-group aria-label="Select an option">
+                <mat-radio-button  value="CASH">CASH</mat-radio-button>
+                <mat-radio-button  value="UPI">UPI</mat-radio-button>
+                <mat-radio-button  value="CARD">CARD</mat-radio-button>
+              </mat-radio-group> -->
+            </div>
+            <div class="col-md-2 footer-card" *ngIf="model.PayementMode === 'cash'">
+              <input type="text" [(ngModel)]="model.Cash" (input)="CashMode()" minlength="0" maxlength="6" placeholder="CASH" class="form-control"> 
+            </div>
+            <div class="col-md-2 footer-card" *ngIf="model.PayementMode === 'cash'">
+              <input type="text" [(ngModel)]="model.Balance" placeholder="BALANCE" readonly  class="form-control"> 
+            </div>
+            <div class="col-md-3 footer-card">
+              <h4>Total<b class="hide">h</b>Amount:</h4>
+              <input type="text" [(ngModel)]="model.TotalAmount" readonly placeholder="TOTAL AMOUNT"  class="form-control">   
+            </div>
+           </div>
+        </div>
+        
+    </div>
+  </div>
+  <div class="col-md-12 fixed-bottom">
+      <footer>
+       <div class="row">
+        <div class="col-md-4">
+    
+        </div>
+        <div class="col-md-4">
+    
+        </div>
+        <div class="col-md-4">
+          <button mat-raised-button class="submit me-3" (click)="onClear()">CLEAR</button>
+          <button mat-raised-button class="submit" (click)="onSubmit()" >GENERATE BILL</button>
+        </div>
+       </div>
+      </footer>
+  </div>
+  
+

@@ -1,0 +1,39 @@
+<div class="container-fluid">
+    <div class="row main-content">
+        <div class="col-md-8 content">
+            <div class="row">
+                <div class="col-md-6 p-5">
+                  <img src="../assets/biill.svg" alt="">
+                </div>
+                <div class="col-md-6 px-5 login">
+                  <div class="row mt-5">
+                    <h2>L<span>O</span>G<span>I</span>N</h2>
+                    <div class="col-md-12">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Email</mat-label>
+                            <input matInput   [(ngModel)]="model.EmailId"  >
+                            </mat-form-field>
+                    </div>
+                    <div class="col-md-12">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Password</mat-label>
+                            <input matInput  [(ngModel)]="model.Password"   [type]="password" >
+                        </mat-form-field>
+                        <span (click)="onClick()" class="btn-pass">
+                            <i class="fa fa-eye btn-1" aria-hidden="true" *ngIf="!show"></i>
+                            <i class="fa fa-eye-slash btn-1" aria-hidden="true" *ngIf="show"></i>
+                        </span>
+                    </div>
+                  
+                  
+                    <a href="/forgort-password">Forgort Password</a>
+                    <div class="col-md-12">
+                        <button class="login-btn mt-3" (click)="onSubmit()">Login</button>
+                    </div>
+                  </div> 
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

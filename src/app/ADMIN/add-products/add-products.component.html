@@ -1,0 +1,64 @@
+<mat-toolbar class="px-5 py-3">
+    <span class="px-5 text-uppercase">{{Formname}}</span>
+  </mat-toolbar>
+<div class="container">
+    <div class="row content">
+        <div class="col-md-6 box">
+          <!-- <img src="../assets/addproducts.svg" class="img-fluid" alt=""> -->
+        </div>
+        <div class="col-md-6 box">
+          <div class="row">
+            <div class="col-md-12">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>ITEM NAME</mat-label>
+                    <input matInput  [(ngModel)]="model.ItemName" >
+                  </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>UOM</mat-label>
+                    <mat-select  [(ngModel)]="model.UOM" >
+                      <mat-option value="cup" >
+                      Cup
+                      </mat-option>
+                      <mat-option  (click)="openDialog()" >
+                        ADD UOM
+                        </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>QUANTITY</mat-label>
+                    <input matInput  [(ngModel)]="model.Quantity" >
+                  </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>RATE</mat-label>
+                    <input matInput  [(ngModel)]="model.Rate" >
+                  </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>TAX</mat-label>
+                    <input matInput  [(ngModel)]="model.Tax"  >
+                  </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field appearance="outline">
+                    <mat-label>DATE</mat-label>
+                    <input matInput [matDatepicker]="picker" [(ngModel)]="model.Date">
+                    
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+            </div>
+             <div class="col-md-12 btn-content">
+              <button mat-raised-button class="submit"  (click)="onsubmit()">SUBMIT</button>
+              <button mat-raised-button class="btn btn-dark">CLEAR</button> 
+             </div>
+          </div>
+        </div>
+    </div>
+</div>

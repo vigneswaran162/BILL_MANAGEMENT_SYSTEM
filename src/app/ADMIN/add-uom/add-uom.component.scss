@@ -1,0 +1,45 @@
+
+mat-form-field{
+    width: 100%;
+  
+}
+mat-toolbar{
+    background-color: #407BFF;
+    color: #fff !important;
+}
+
+.row{
+    width: 100% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.content {
+    display: flex;
+    height:auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn-content{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.btn-content button {
+    margin-left: 10px;
+    
+}
+
+.submit{
+    background-color: #407BFF !important;
+    color: #fff !important;
+}
+
+.close-btn i{
+    cursor: pointer;
+}

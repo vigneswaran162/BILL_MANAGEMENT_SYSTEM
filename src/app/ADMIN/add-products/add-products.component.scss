@@ -1,0 +1,40 @@
+
+mat-form-field{
+    width: 100%;
+  
+}
+mat-toolbar{
+    background-color: #407BFF;
+    color: #fff !important;
+}
+.content{
+    width: 100% !important;
+    height: 80vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content .box{
+    display: flex;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-content{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.btn-content button {
+    margin-left: 10px;
+    
+}
+
+.submit{
+    background-color: #407BFF !important;
+    color: #fff !important;
+}
