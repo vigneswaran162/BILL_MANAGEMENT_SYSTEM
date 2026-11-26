@@ -4,7 +4,7 @@ import { ToastNotficationService } from '../service/toast-notfication.service';
 import { GeneratebillService } from '../service/generatebill.service';
 import * as pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
-(<any>pdfMake).vfs = pdfFonts.pdfMake.vfs;
+(<any>pdfMake).vfs = (pdfFonts as any).pdfMake?.vfs ?? (pdfFonts as any).default ?? pdfFonts;
 import { TDocumentDefinitions } from 'pdfmake/interfaces'
 import { Router } from '@angular/router';
 
@@ -111,26 +111,26 @@ export class GenerateBillComponent implements OnInit {
       const editedMod = this.preparemodel();
       editedMod.CreatedBy = 'vignesh';
       editedMod.OpsType = 'S';
-      this.CRUD(editedMod);
-      // this.generatePDF()
+      // open the tab now (inside the click) so the browser doesn't block the pdf popup
+      const win = window.open('', '_blank');
+      const receipt = JSON.parse(JSON.stringify(this.model));
+      this.CRUD(editedMod, receipt, win);
     }
   }
 
 
 
-  async CRUD(_model: GenerateBillModel) {
+  async CRUD(_model: GenerateBillModel, receipt?: any, win?: Window | null) {
     let response: any = await this.service.CRUD(_model).catch((err) => {
       this.toastr.showError(err.message, '');
     });
-    if (response != undefined) {
-      if (response.Boolval == true) {
-        this.toastr.showSuccess('Sucesss', '')
-        // await this.GetReport()
-        this.loadForm()
-     
-      } else {
-        this.toastr.showError(response.returnerror, '');
-      }
+    if (response != undefined && response.Boolval == true) {
+      this.toastr.showSuccess('Sucesss', '')
+      if (receipt) this.generatePDF(receipt, win)
+      this.loadForm()
+    } else {
+      win?.close()
+      if (response != undefined) this.toastr.showError(response.returnerror, '');
     }
   }
 
@@ -265,68 +265,62 @@ export class GenerateBillComponent implements OnInit {
 
 
 
-  generatePDF() {
-    const pageSize = {
-      width: 250,
-      height: 270,
-    };
-    const columnData = this.model.ItemDet.map(item => [
-      { text: item.ItemName, width: '40%', fontSize: 10 },
-      { text: item.Rate, width: '20%', fontSize: 10 },
-      { text: item.Quantity, width: '20%', fontSize: 10 },
-      { text: item.Amount, width: '20%', fontSize: 10 },
-    ]);
+  // small thermal-style receipt (80mm wide, height grows with the items)
+  generatePDF(bill: any, win?: Window | null) {
+    const money = (n: any) => Number(n || 0).toFixed(2);
+    const line = { canvas: [{ type: 'line', x1: 0, y1: 2, x2: 207, y2: 2, lineWidth: 0.5, lineColor: '#555', dash: { length: 2 } }], margin: [0, 4, 0, 4] };
+    const items = (bill.ItemDet || []).filter((i: any) => i.ItemName);
+    const mode = String(bill.PayementMode || '').toUpperCase();
 
-    const docDefinition: TDocumentDefinitions = {
-      pageMargins: [15, 15, 15, 15],
-      pageOrientation: 'portrait',
-      pageSize: pageSize,
+    const docDefinition: any = {
+      pageSize: { width: 227, height: 'auto' },
+      pageMargins: [10, 12, 10, 12],
+      defaultStyle: { fontSize: 9 },
       content: [
-
+        { text: 'HAPPY CUP', alignment: 'center', bold: true, fontSize: 14 },
+        { text: 'Thank you for visiting', alignment: 'center', fontSize: 8, color: '#555', margin: [0, 0, 0, 6] },
         {
           columns: [
-            { text: `Bill No: ${this.model.BillNo}`, width: '50%', fontSize: 10 },
-            { text: `Date: ${new Date().toLocaleDateString()}`, width: '50%', alignment: 'right', fontSize: 10 },
-
-          ], margin: [0, 5, 0, 5],
-
+            { text: `Bill: ${bill.BillNo}`, bold: true },
+            { text: new Date().toLocaleDateString('en-GB'), alignment: 'right' },
+          ],
         },
+        { text: `Time: ${bill.Time || new Date().toLocaleTimeString()}`, margin: [0, 2, 0, 0] },
+        line,
         {
-          canvas: [{ type: 'line', x1: 0, y1: 3, x2: 220, y2: 3, lineWidth: 0.3, lineColor: '#636e72' }],
+          table: {
+            widths: ['*', 22, 34, 38],
+            body: [
+              [{ text: 'Item', bold: true }, { text: 'Qty', bold: true, alignment: 'right' }, { text: 'Rate', bold: true, alignment: 'right' }, { text: 'Amt', bold: true, alignment: 'right' }],
+              ...items.map((i: any) => [
+                i.ItemName,
+                { text: String(i.Quantity), alignment: 'right' },
+                { text: money(i.Rate), alignment: 'right' },
+                { text: money(i.Amount), alignment: 'right' },
+              ]),
+            ],
+          },
+          layout: 'noBorders',
         },
+        line,
         {
           columns: [
-            { text: 'Item Name', width: '40%', fontSize: 10, bold: true },
-            { text: 'Rate', width: '20%', fontSize: 10, bold: true },
-            { text: 'Qty', width: '20%', fontSize: 10, bold: true },
-            { text: 'Amount', width: '20%', fontSize: 10, bold: true },
-          ], margin: [0, 5, 0, 5],
+            { text: 'TOTAL', bold: true, fontSize: 11 },
+            { text: `Rs. ${money(bill.TotalAmount)}`, bold: true, fontSize: 11, alignment: 'right' },
+          ],
         },
-        {
-          canvas: [{ type: 'line', x1: 0, y1: 3, x2: 220, y2: 3, lineWidth: 0.3, lineColor: '#636e72' }],
-        },
-        {
-          canvas: [{ type: 'line', x1: 0, y1: 3, x2: 220, y2: 3, lineWidth: 0.3, lineColor: '#636e72' }],
-        },
-        {
-          columns: [
-            { text: '', width: '50%', fontSize: 10 },
-
-            { text: 'Total Amount:', width: '30%', fontSize: 10,bold: true },
-            { text: '40', width: '20%', fontSize: 10 ,bold: true},
-          ], margin: [0, 5, 0, 5],
-        },
-        {
-          columns: columnData,
-          margin: [0, 5, 0, 5],
-        },
-        {
-          canvas: [{ type: 'line', x1: 0, y1: 3, x2: 220, y2: 3, lineWidth: 0.3, lineColor: '#636e72' }],
-        },
+        { text: `Paid by: ${mode}`, margin: [0, 4, 0, 0] },
+        ...(bill.PayementMode === 'cash' ? [
+          { columns: [{ text: 'Cash' }, { text: money(bill.Cash), alignment: 'right' }] },
+          { columns: [{ text: 'Balance' }, { text: money(bill.Balance), alignment: 'right' }] },
+        ] : []),
+        line,
+        { text: 'Visit again!', alignment: 'center', italics: true, margin: [0, 4, 0, 0] },
       ],
     };
 
-    pdfMake.createPdf(docDefinition).open()
+    const pdf = pdfMake.createPdf(docDefinition);
+    if (win) { pdf.open({}, win) } else { pdf.open() }
   }
 
 

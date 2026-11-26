@@ -1,106 +1,94 @@
-<mat-toolbar class="px-5 py-3">
-    <span class="px-5 text-uppercase">{{Formname}}</span>
-  </mat-toolbar>
-<div class="container">
-    <div class="row content">
-        <!-- <div class="col-md-6 box p-5">
-          <img src="../assets/Add tasks-amico.svg" class="img-fluid" alt="">
-        </div> -->
-        <div class="col-md-8 box">
-           <div class="row">
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>Employee No</mat-label>
-                    <input matInput   [(ngModel)]="model.EmployeeNo" required>
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>Name</mat-label>
-                    <input matInput   [(ngModel)]="model.EName" required>
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>Email</mat-label>
-                    <input matInput  [(ngModel)]="model.EmailId" >
-                  </mat-form-field>
-            </div>
-          
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                     <mat-label>Phone No</mat-label>
-                    <input matInput [(ngModel)]="model.PhoneNo"  >
-                </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                     <mat-label>Password</mat-label>
-                    <input matInput  [(ngModel)]="model.Password" required>
-                </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field appearance="outline">
-                    <mat-label>Date Of Brith</mat-label>
-                    <input matInput [matDatepicker]="picker" [(ngModel)]="model.DOB" required>
-                    
-                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker></mat-datepicker>
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field appearance="outline">
-                    <mat-label>Date Of Joining</mat-label>
-                    <input matInput [matDatepicker]="pickers"  [(ngModel)]="model.DOJ" required>
-                    
-                    <mat-datepicker-toggle matIconSuffix [for]="pickers"></mat-datepicker-toggle>
-                    <mat-datepicker #pickers></mat-datepicker>
-                  </mat-form-field>
-            </div>
-            <!-- <div class="col-md-6">
-                <mat-form-field appearance="outline">
-                    <mat-label>Address</mat-label>
-                    <textarea matInput  [(ngModel)]="model.Address" required></textarea>
-                  </mat-form-field>
-            </div> -->
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>Designation</mat-label>
-                    <mat-select   required [(ngModel)]="model.Role">
-                      <mat-option value="admin" >
-                      ADMIN
-                      </mat-option>
-                      <mat-option value="cashier" >
-                        CASHIER
-                        </mat-option>
-                    </mat-select>
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <label class="hoverable" for="input"   >
-                    <iframe class="dynamicIframe"[src]="model.Document | safe"></iframe>
-                    <div class="hover-text">Upload Document</div>
-                    <div class="background"></div>
-                    <input type="file" class="form-control" [(ngModel)]="model.Document"  hidden id="input"  (change)="ReadDoument($event);" accept="application/pdf" >
-                  </label>
-            </div>
-            <div class="col-md-6">
-                <label class="hoverable" for="input1"   >
-                    <img [src]="model.Photo" >
-                    <div class="hover-text">Upload Image</div>
-                    <div class="background"></div>
-                    <input type="file" class="form-control" [(ngModel)]="model.Photo"  hidden id="input1" (change)="displayImage($event)" >
-                  </label>
-            </div>
-
-
-            <div class="col-md-12 btn-content">
-                <button mat-raised-button class="submit" (click)="onSubmit()">SUBMIT</button>
-                <button mat-raised-button class="btn btn-dark" (click)=" onClear()">CLEAR</button> 
-            </div>
-        
-           </div>
-        </div>
+<div class="page-head">
+  <div class="container-fluid px-4 px-xl-5 d-flex align-items-center justify-content-between">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-user-plus me-2"></i>{{ isUpdate ? 'Edit Employee' : Formname }}</h1>
+      <p class="page-sub mb-0">Create and manage employee accounts</p>
     </div>
+    <span class="badge rounded-pill badge-soft">{{ isUpdate ? 'Editing' : 'New employee' }}</span>
+  </div>
 </div>
 
+<div class="container-fluid px-4 px-xl-5 pb-5">
+  <form (ngSubmit)="onSubmit()" novalidate>
+
+    <div class="card form-card mb-4">
+      <div class="card-header"><span class="step">1</span> Personal details</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Employee no <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-hashtag"></i></span>
+              <input class="form-control" name="EmployeeNo" [(ngModel)]="model.EmployeeNo" placeholder="e.g. EMP001">
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Full name <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+              <input class="form-control" name="EName" [(ngModel)]="model.EName" placeholder="Employee name">
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+              <input type="email" class="form-control" name="EmailId" [(ngModel)]="model.EmailId" placeholder="name@company.com">
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Phone no</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+              <input type="tel" class="form-control" name="PhoneNo" [(ngModel)]="model.PhoneNo" placeholder="10-digit number">
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Date of birth <span class="req">*</span></label>
+            <input type="date" class="form-control" name="DOB" [(ngModel)]="model.DOB">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card form-card mb-4">
+      <div class="card-header"><span class="step">2</span> Job &amp; login</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Date of joining <span class="req">*</span></label>
+            <input type="date" class="form-control" name="DOJ" [(ngModel)]="model.DOJ">
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Designation <span class="req">*</span></label>
+            <select class="form-select" name="Role" [(ngModel)]="model.Role">
+              <option value="" disabled>Select designation</option>
+              <option value="admin">Admin</option>
+              <option value="cashier">Cashier</option>
+            </select>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <label class="form-label">Password <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+              <input [type]="showPwd ? 'text' : 'password'" class="form-control" name="Password"
+                     [(ngModel)]="model.Password" placeholder="Set a password" autocomplete="new-password">
+              <button class="btn btn-outline-secondary" type="button" (click)="showPwd = !showPwd" tabindex="-1">
+                <i class="fa-regular" [ngClass]="showPwd ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-light border px-4" (click)="onClear()">
+        <i class="fa-solid fa-rotate-left me-1"></i> Clear
+      </button>
+      <button type="submit" class="btn btn-primary px-4">
+        <i class="fa-solid fa-floppy-disk me-1"></i> {{ isUpdate ? 'Update employee' : 'Save employee' }}
+      </button>
+    </div>
+  </form>
+</div>

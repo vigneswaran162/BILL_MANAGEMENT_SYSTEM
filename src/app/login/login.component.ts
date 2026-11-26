@@ -15,6 +15,7 @@ model:LoginModel
 password:string;
 
 show = false;
+loading = false;
 
 
 
@@ -65,6 +66,7 @@ preparemodel(){
         if(verify != undefined){
           if(verify.BoolVal == true){
             let user = response.user
+            localStorage.setItem('user', JSON.stringify(user));
             if(user.Role == 'admin'){
               this.router.navigate(['/DashBoard'])
             }else{
@@ -81,6 +83,12 @@ preparemodel(){
       }
     }
   }
+}
+
+async submit() {
+  if (this.loading) return
+  this.loading = true
+  try { await this.onSubmit() } finally { this.loading = false }
 }
 
 onClick() {

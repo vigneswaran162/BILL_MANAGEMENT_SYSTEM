@@ -4,12 +4,14 @@
 }
 .row{
     width: 100% !important;
-    height: 100vh !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    margin: 0;
+    padding: 1rem 0;
+    row-gap: 1rem;
 }
+:host { display: block; background: #f4f6fb; min-height: calc(100vh - 64px); }
+[echarts] { background:#fff; border-radius:14px; box-shadow:0 6px 24px rgba(30,50,100,.08); padding:.5rem; }
 .bar-1{
     width: 100% !important;
-    height: 43vh !important;
+    height: 360px !important;
 }
+@media (max-width: 767.98px){ .bar-1 { height: 280px !important; } }

@@ -1,23 +1,19 @@
-<header>
-    <app-header></app-header>
-</header>
-<div class="container">
-    <div class="row mt-5">
-        <div class="col-md-1"></div>
-            <div class="col-md-3" matTooltip="Add Item" (click)="navigatepage('additem')">
-                <img src="../assets/Add tasks-bro.svg" class="img-fluid" alt="">
-            </div>
-            <div class="col-md-3"   matTooltip="Report"  (click)="navigatepage('bar')">
-                <img src="../assets/Report.svg" class="img-fluid" alt="">
-            </div>
-            <div class="col-md-3"   matTooltip="Add Employee" (click)="navigatepage('addemp')">
-                <img src="../assets/User research-bro.svg" class="img-fluid" alt="">
-            </div>
-             <div class="col-md-1">
+<div class="page-head">
+  <div class="container-fluid px-3 px-xl-5">
+    <h1 class="page-title">Welcome back, {{ name }}</h1>
+    <p class="page-sub mb-0">What would you like to do today?</p>
+  </div>
+</div>
 
-             </div>
-            <div class="col-md-3 "   matTooltip="Report Details"  (click)="navigatepage('report')">
-                <img src="../assets/Attached files-bro.svg" class="img-fluid" alt="">
-            </div>
+<div class="container-fluid px-3 px-xl-5 pb-5">
+  <div class="row g-3 g-xl-4">
+    <div class="col-12 col-sm-6 col-xl-3" *ngFor="let c of cards">
+      <a class="tile" [routerLink]="c.link" [ngClass]="c.tone">
+        <span class="tile-icon"><i class="fa-solid {{c.icon}}"></i></span>
+        <div class="tile-title">{{ c.title }}</div>
+        <div class="tile-text">{{ c.text }}</div>
+        <span class="tile-go">Open <i class="fa-solid fa-arrow-right ms-1"></i></span>
+      </a>
     </div>
+  </div>
 </div>

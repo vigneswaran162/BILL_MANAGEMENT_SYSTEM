@@ -2,6 +2,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule, } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { LayoutComponent } from './layout/layout.component';
 import { AddProductsComponent } from './ADMIN/add-products/add-products.component';
 import { AddProductsListComponent } from './ADMIN/add-products/add-products-list/add-products-list.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -46,6 +47,7 @@ import { HeaderComponent } from './ADMIN/header/header.component';
   declarations: [
     AppComponent,
     AddProductsComponent,
+    LayoutComponent,
     GenerateBillComponent,
     LoginComponent,
     ForgotPasswordComponent,

@@ -1,19 +1,87 @@
+:host { display: block; min-height: 100vh; background: #f4f6fb; }
 
-mat-form-field{
-  width: 100%;
+.page-head {
+  background: linear-gradient(120deg, #2f5fe8 0%, #4f8bff 100%);
+  color: #fff;
+  padding: 1.6rem 0 4.2rem;
+  margin-bottom: -2.6rem;
+}
+.page-title { font-size: 1.5rem; font-weight: 600; margin: 0; }
+.page-sub { opacity: .85; font-size: .9rem; }
+.badge-soft { background: rgba(255,255,255,.2); font-weight: 500; padding: .5rem .9rem; }
 
+.form-card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(30, 50, 100, .08);
 }
-mat-toolbar{
-  background-color: #407BFF;
-  color: #fff !important;
-  display: flex;
-  justify-content: space-between;
+.form-card .card-header {
+  background: #fff;
+  border-bottom: 1px solid #eef0f6;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border-radius: 14px 14px 0 0;
+}
+.form-card .card-body { padding: 1.25rem; }
+.step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin-right: .5rem;
+  border-radius: 50%; background: #e8efff; color: #2f5fe8; font-size: .8rem;
 }
 
-.h4{
-  padding: 10px;
-  background-color: #407BFF !important;
-  color: #fff !important ;
-  border-radius: 5px;
-  cursor: pointer;
+.form-label { font-size: .8rem; font-weight: 500; color: #5b6478; margin-bottom: .3rem; }
+.req { color: #e5484d; }
+.form-control, .form-select, .input-group-text { border-color: #dfe3ee; min-height: 42px; }
+.form-control:focus, .form-select:focus {
+  border-color: #4f8bff;
+  box-shadow: 0 0 0 .2rem rgba(79, 139, 255, .18);
 }
+.input-group-text { background: #f6f8fd; color: #5b6478; }
+.btn-primary { background: #2f5fe8; border-color: #2f5fe8; min-height: 42px; }
+.btn-primary:hover { background: #244dc4; border-color: #244dc4; }
+.btn-light { min-height: 42px; }
+
+
+.page-head { margin-bottom: -2.6rem; }
+.add-btn { font-weight: 500; color: #2f5fe8; border: 0; padding: .6rem 1.1rem; border-radius: 10px; }
+
+.list-card { border: 0; border-radius: 14px; box-shadow: 0 6px 24px rgba(30, 50, 100, .08); overflow: hidden; }
+.toolbar { border-bottom: 1px solid #eef0f6; padding: 1rem 1.25rem; }
+.search { max-width: 420px; }
+.search .form-control, .search .input-group-text { border-color: #dfe3ee; min-height: 42px; }
+.search .input-group-text { background: #f6f8fd; color: #8a93a8; }
+.search .form-control:focus { border-color: #4f8bff; box-shadow: 0 0 0 .2rem rgba(79,139,255,.18); }
+
+table { --bs-table-hover-bg: #f7f9ff; }
+thead th {
+  background: #f7f9fd; color: #6b7388; font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .06em; font-weight: 600; padding: .9rem 1.25rem; border-bottom: 1px solid #eef0f6;
+  white-space: nowrap;
+}
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th i { font-size: .65rem; margin-left: .25rem; opacity: .6; }
+tbody td { padding: .85rem 1.25rem; border-color: #f0f2f8; }
+tbody tr:hover { background: #f7f9ff; }
+
+.code { font-weight: 600; color: #2f5fe8; background: #eaf0ff; padding: .25rem .6rem; border-radius: 6px; font-size: .82rem; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #2f5fe8, #4f8bff); color: #fff; font-weight: 600; font-size: .85rem;
+}
+.role { font-weight: 500; padding: .4rem .7rem; border-radius: 20px; }
+.role-admin { background: #ede7ff; color: #5b3fd0; }
+.role-user { background: #e3f6ec; color: #1d8a56; }
+
+.icon-btn {
+  width: 34px; height: 34px; border: 0; border-radius: 8px; margin-left: .35rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: .15s;
+}
+.icon-btn.edit { background: #eaf0ff; color: #2f5fe8; }
+.icon-btn.edit:hover { background: #2f5fe8; color: #fff; }
+.icon-btn.del { background: #fdecee; color: #e5484d; }
+.icon-btn.del:hover { background: #e5484d; color: #fff; }
+
+.empty { text-align: center; padding: 3rem 1rem !important; color: #8a93a8; }
+.empty i { font-size: 2rem; display: block; margin-bottom: .5rem; opacity: .6; }
+.footer { border-top: 1px solid #eef0f6; padding: .8rem 1.25rem; }

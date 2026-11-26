@@ -1,64 +1,139 @@
-<mat-toolbar class="px-5 py-3">
-    <span class="px-5 text-uppercase">{{Formname}}</span>
-  </mat-toolbar>
-<div class="container">
-    <div class="row content">
-        <div class="col-md-6 box">
-          <!-- <img src="../assets/addproducts.svg" class="img-fluid" alt=""> -->
-        </div>
-        <div class="col-md-6 box">
-          <div class="row">
-            <div class="col-md-12">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>ITEM NAME</mat-label>
-                    <input matInput  [(ngModel)]="model.ItemName" >
-                  </mat-form-field>
+<div class="page-head">
+  <div class="container-fluid px-4 px-xl-5 d-flex align-items-center justify-content-between">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-boxes-stacked me-2"></i>{{Formname}}</h1>
+      <p class="page-sub mb-0">Create and maintain your item master</p>
+    </div>
+    <span class="badge rounded-pill badge-soft">{{ isUpdate ? 'Editing item' : 'New item' }}</span>
+  </div>
+</div>
+
+<div class="container-fluid px-4 px-xl-5 py-4">
+  <div class="row g-4">
+
+    <!-- FORM -->
+    <div class="col-12">
+      <form (ngSubmit)="onsubmit()" #f="ngForm" novalidate>
+
+        <div class="card form-card mb-4">
+          <div class="card-header"><span class="step">1</span> Basic details</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Item code</label>
+                <input class="form-control" name="ItemCode" [(ngModel)]="model.ItemCode" placeholder="e.g. ITM-001">
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Item name <span class="req">*</span></label>
+                <input class="form-control" name="ItemName" [(ngModel)]="model.ItemName"
+                       [class.is-invalid]="submitted && !model.ItemName" [readonly]="isUpdate" placeholder="e.g. Masala Tea">
+                <div class="invalid-feedback">Item name is required.</div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="Category" [(ngModel)]="model.Category">
+                  <option value="" disabled>Select category</option>
+                  <option *ngFor="let c of categories" [value]="c">{{c}}</option>
+                </select>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">HSN / SAC code</label>
+                <input class="form-control" name="HSNCode" [(ngModel)]="model.HSNCode" placeholder="Optional">
+              </div>
+              <div class="col-md-12 col-xl-6">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" rows="2" name="Description" [(ngModel)]="model.Description"
+                          placeholder="Short note about the item"></textarea>
+              </div>
             </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>UOM</mat-label>
-                    <mat-select  [(ngModel)]="model.UOM" >
-                      <mat-option value="cup" >
-                      Cup
-                      </mat-option>
-                      <mat-option  (click)="openDialog()" >
-                        ADD UOM
-                        </mat-option>
-                    </mat-select>
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>QUANTITY</mat-label>
-                    <input matInput  [(ngModel)]="model.Quantity" >
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field class="example-full-width" appearance="outline">
-                    <mat-label>RATE</mat-label>
-                    <input matInput  [(ngModel)]="model.Rate" >
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field appearance="outline">
-                    <mat-label>TAX</mat-label>
-                    <input matInput  [(ngModel)]="model.Tax"  >
-                  </mat-form-field>
-            </div>
-            <div class="col-md-6">
-                <mat-form-field appearance="outline">
-                    <mat-label>DATE</mat-label>
-                    <input matInput [matDatepicker]="picker" [(ngModel)]="model.Date">
-                    
-                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker></mat-datepicker>
-                  </mat-form-field>
-            </div>
-             <div class="col-md-12 btn-content">
-              <button mat-raised-button class="submit"  (click)="onsubmit()">SUBMIT</button>
-              <button mat-raised-button class="btn btn-dark">CLEAR</button> 
-             </div>
           </div>
         </div>
+
+        <div class="card form-card mb-4">
+          <div class="card-header"><span class="step">2</span> Stock &amp; unit</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">UOM <span class="req">*</span></label>
+                <select class="form-select" name="UOM" [(ngModel)]="model.UOM"
+                        [class.is-invalid]="submitted && !model.UOM">
+                  <option value="" disabled>Select unit</option>
+                  <option *ngFor="let u of uoms" [value]="u">{{u}}</option>
+                </select>
+                <div class="invalid-feedback">Select a unit.</div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Opening quantity <span class="req">*</span></label>
+                <input type="number" min="0" class="form-control" name="Quantity" [(ngModel)]="model.Quantity"
+                       [class.is-invalid]="submitted && (model.Quantity === '' || model.Quantity == null)">
+                <div class="invalid-feedback">Quantity is required.</div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Low-stock alert at</label>
+                <input type="number" min="0" class="form-control" name="MinStock" [(ngModel)]="model.MinStock">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-card mb-4">
+          <div class="card-header"><span class="step">3</span> Pricing</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Rate <span class="req">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" min="0" class="form-control" name="Rate" [(ngModel)]="model.Rate"
+                         [class.is-invalid]="submitted && !model.Rate">
+                  <div class="invalid-feedback">Rate is required.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Discount</label>
+                <div class="input-group">
+                  <input type="number" min="0" max="100" class="form-control" name="Discount" [(ngModel)]="model.Discount">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Tax (GST)</label>
+                <div class="input-group">
+                  <input type="number" min="0" max="100" class="form-control" name="Tax" [(ngModel)]="model.Tax">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label">Effective date <span class="req">*</span></label>
+                <input type="date" class="form-control" name="Date" [(ngModel)]="model.Date"
+                       [class.is-invalid]="submitted && !model.Date">
+                <div class="invalid-feedback">Pick a date.</div>
+              </div>
+              <div class="col-md-6 col-xl-3">
+                <label class="form-label d-block">Status</label>
+                <div class="btn-group w-100" role="group">
+                  <input type="radio" class="btn-check" name="Status" id="stA" value="Active" [(ngModel)]="model.Status">
+                  <label class="btn btn-outline-success" for="stA">Active</label>
+                  <input type="radio" class="btn-check" name="Status" id="stI" value="Inactive" [(ngModel)]="model.Status">
+                  <label class="btn btn-outline-secondary" for="stI">Inactive</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-light border px-4" (click)="clear()">
+            <i class="fa-solid fa-rotate-left me-1"></i> Clear
+          </button>
+          <button type="submit" class="btn btn-primary px-4" [disabled]="saving">
+            <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+            <i *ngIf="!saving" class="fa-solid fa-floppy-disk me-1"></i>
+            {{ isUpdate ? 'Update item' : 'Save item' }}
+          </button>
+        </div>
+      </form>
     </div>
+
+  </div>
 </div>

@@ -1,46 +1,31 @@
+:host { display: block; min-height: calc(100vh - 64px); background: #f4f6fb; }
 
-
-.col-md-3 img{
-    width: 250px;
-    height: 300px;
-
+.page-head {
+  background: linear-gradient(120deg, #2f5fe8 0%, #4f8bff 100%);
+  color: #fff; padding: 1.6rem 0 4.2rem; margin-bottom: -2.6rem;
 }
-.col-md-3{
-    cursor: pointer;
+.page-title { font-size: 1.5rem; font-weight: 600; margin: 0; }
+.page-sub { opacity: .85; font-size: .9rem; }
+
+.tile {
+  --c: #2f5fe8; --bg: #eaf0ff;
+  display: flex; flex-direction: column; height: 100%;
+  background: #fff; border-radius: 16px; padding: 1.4rem; text-decoration: none; color: inherit;
+  box-shadow: 0 6px 24px rgba(30, 50, 100, .08); transition: transform .18s, box-shadow .18s;
 }
-.row{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(30, 50, 100, .16); }
+.tile-icon {
+  width: 52px; height: 52px; border-radius: 14px; background: var(--bg); color: var(--c);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem;
 }
+.tile-title { font-weight: 600; font-size: 1.1rem; color: #1f2740; }
+.tile-text { color: #6b7388; font-size: .88rem; margin: .25rem 0 1rem; flex: 1; }
+.tile-go { color: var(--c); font-weight: 600; font-size: .85rem; }
 
-// .container{
-//     width: 100%;
-//     display: flex;
-//     align-items: center;
-//     justify-content: center;
-//     flex-wrap: wrap;    
-// }
-// .card-box{
-//     width: 300px;
-//     height: 90px;
-//     cursor: pointer;
-//     text-align: center;
-//     margin:20px 20px;
-    
-  
-   
-    
-// }
-
-
-// // mat-card{
-// //     // background-color: #dfe6e9;
-// //     // color: #2d3436 !important;
-// // }
-// // mat-card:hover{
-// //     background-color: #407BFF;
-// //     color: #fff !important;
-// // }
+.t-blue   { --c: #2f5fe8; --bg: #eaf0ff; }
+.t-green  { --c: #1d8a56; --bg: #e3f6ec; }
+.t-violet { --c: #5b3fd0; --bg: #ede7ff; }
+.t-orange { --c: #d9730d; --bg: #fff0e0; }
+.t-pink   { --c: #d6336c; --bg: #ffe8f0; }
+.t-teal   { --c: #0f8b8d; --bg: #def5f5; }
+.t-indigo { --c: #3b4cca; --bg: #e8ebff; }

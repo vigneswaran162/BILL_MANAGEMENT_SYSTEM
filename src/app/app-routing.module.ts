@@ -12,70 +12,32 @@ import { AddEmployeeComponent } from './ADMIN/add-employee/add-employee.componen
 import { EmployeelistComponent } from './ADMIN/add-employee/employeelist/employeelist.component';
 import { AddProductsListComponent } from './ADMIN/add-products/add-products-list/add-products-list.component';
 import { AddProductsComponent } from './ADMIN/add-products/add-products.component';
-import { authGuard } from './Guard/auth.guard';
+import { LayoutComponent } from './layout/layout.component';
 import { BarchartComponent } from './ADMIN/barchart/barchart.component';
 
 const routes: Routes = [
+  { path: '', pathMatch: 'full', component: LoginComponent },
+  { path: 'forgort-password', component: ForgotPasswordComponent },
+  { path: 'Get-OTP', component: EmailOTPComponent },
+  { path: 'Reset-Password/:id', component: ResetPasswordComponent },
   {
-  path:'Bill',
-  component:GenerateBillComponent,
-  
-},
-{
-  path:'AddProducts',
-  component:AddProductsComponent
-},
-{
-  path:'',
-  component:LoginComponent
-},
-{
-  path:'forgort-password',
-  component:ForgotPasswordComponent
-},
-{
-  path:'Get-OTP',
-  component:EmailOTPComponent
-},
-{
-  path:'Reset-Password/:id',
-  component:ResetPasswordComponent
-},
-{
-  path:'DashBoard',
-  component:DashBoardComponent,
-  canActivate:[authGuard]
-},
-{
-  path:'Add-Item/:id',
-  component:AddProductsComponent
-},
-{
-  path:'AddItemList',
-  component:AddProductsListComponent
-},
-{
-  path:'Add-UOM',
-  component:AddUOMComponent
-},
-{
-  path:'Add-Employee/:id',
-  component:AddEmployeeComponent
-},
-{
-  path:'AddEmployeeList',
-  component:EmployeelistComponent
-},
-{
-  path:'Report',
-  component:ReportComponent
-},
-{
-  path:'bar',
-  component:BarchartComponent
-},
+    path: '',
+    component: LayoutComponent,
+    children: [
+      { path: 'DashBoard', component: DashBoardComponent },
+      { path: 'Bill', component: GenerateBillComponent },
+      { path: 'AddItemList', component: AddProductsListComponent },
+      { path: 'Add-Item/:id', component: AddProductsComponent },
+      { path: 'AddProducts', redirectTo: 'Add-Item/0', pathMatch: 'full' },
+      { path: 'Add-UOM', component: AddUOMComponent },
+      { path: 'AddEmployeeList', component: EmployeelistComponent },
+      { path: 'Add-Employee/:id', component: AddEmployeeComponent },
+      { path: 'Report', component: ReportComponent },
+      { path: 'bar', component: BarchartComponent },
+    ]
+  },
+  { path: '**', redirectTo: '' },
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

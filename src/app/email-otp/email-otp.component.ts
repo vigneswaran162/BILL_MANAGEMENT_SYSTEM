@@ -12,6 +12,7 @@ import { ToastNotficationService } from '../service/toast-notfication.service';
 export class EmailOTPComponent implements OnInit {
    
   model:OTPCheckModel
+  loading = false
   constructor(
     private router:Router,
     private toastr:ToastNotficationService,
@@ -39,10 +40,13 @@ export class EmailOTPComponent implements OnInit {
 
   async Submit(){
     if(this.formValidation()== true){
+      if(this.loading) return
+      this.loading = true
       const edimod = this.preparemodel()
       let response:any = await this.service.OTPcheck(edimod).catch(err=>{
         this.toastr.showError(err.message,'')
       })
+      this.loading = false
       if(response != undefined){
           if(response.Boolval == true){
             let emailid = response.data.email
@@ -50,8 +54,6 @@ export class EmailOTPComponent implements OnInit {
           }else{
             this.toastr.showError(response.Message,'')
           }
-      }else{
-        this.toastr.showError(response.Message,'')
       }
     }
   }

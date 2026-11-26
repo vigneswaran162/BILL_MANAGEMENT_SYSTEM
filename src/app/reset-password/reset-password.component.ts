@@ -12,6 +12,8 @@ import { ToastNotficationService } from '../service/toast-notfication.service';
 export class ResetPasswordComponent implements OnInit{
   model:ResetPasswordModel
   EmailId:any;
+  show = false;
+  loading = false;
   constructor(
     private router:Router,
     private toastr:ToastNotficationService,
@@ -42,24 +44,28 @@ export class ResetPasswordComponent implements OnInit{
   }
   async OnSubmit(){
     if(this.FormValidation()== true){
+    if(this.loading) return
+    if(this.model.Password !== this.model.ConfrimPassword){
+      this.toastr.showError('Password and Confirm Password do not match','')
+      return
+    }
+    this.loading = true
     const editmod = this.preparemodel()
     let response:any = await this.service.ResetPassword(editmod).catch(err=>{
       this.toastr.showError(err.message,'')
     })
-    if(response.Boolval == true){
+    this.loading = false
+    if(response?.Boolval == true){
       this.toastr.showSuccess('Sucessfully Updated Please Login','')
       this.router.navigate([''])
-    }else{
+    }else if(response){
       this.toastr.showError(response.Message,'')
     }
     }
   }
 
   OnConfrimPassword(){
-    if(this.model.Password != this.model.ConfrimPassword){
-       this.model.ConfrimPassword = '';
-       this.toastr.showError('Password And Confrim Password Should not Match','')
-    }
+
   }
 
 }

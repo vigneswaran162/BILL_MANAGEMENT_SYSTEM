@@ -1,39 +1,67 @@
-<div class="container-fluid">
-    <div class="row main-content">
-        <div class="col-md-8 content">
-            <div class="row">
-                <div class="col-md-6 p-5">
-                  <img src="../assets/biill.svg" alt="">
-                </div>
-                <div class="col-md-6 px-5 login">
-                  <div class="row mt-5">
-                    <h2>L<span>O</span>G<span>I</span>N</h2>
-                    <div class="col-md-12">
-                        <mat-form-field class="example-full-width" appearance="outline">
-                            <mat-label>Email</mat-label>
-                            <input matInput   [(ngModel)]="model.EmailId"  >
-                            </mat-form-field>
-                    </div>
-                    <div class="col-md-12">
-                        <mat-form-field class="example-full-width" appearance="outline">
-                            <mat-label>Password</mat-label>
-                            <input matInput  [(ngModel)]="model.Password"   [type]="password" >
-                        </mat-form-field>
-                        <span (click)="onClick()" class="btn-pass">
-                            <i class="fa fa-eye btn-1" aria-hidden="true" *ngIf="!show"></i>
-                            <i class="fa fa-eye-slash btn-1" aria-hidden="true" *ngIf="show"></i>
-                        </span>
-                    </div>
-                  
-                  
-                    <a href="/forgort-password">Forgort Password</a>
-                    <div class="col-md-12">
-                        <button class="login-btn mt-3" (click)="onSubmit()">Login</button>
-                    </div>
-                  </div> 
-                </div>
-            </div>
+<div class="stage">
+  <!-- animated background -->
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grid-bg"></span>
 
-        </div>
+  <div class="auth-card">
+
+    <!-- brand side -->
+    <div class="brand-side d-none d-lg-flex">
+      <div class="brand-top">
+        <img src="assets/logo.png" alt="" class="logo" onerror="this.style.display='none'">
+        <span>Happy Cup</span>
+      </div>
+
+      <img src="assets/biill.svg" alt="" class="hero float">
+
+      <div class="brand-text">
+        <h2>Billing made simple</h2>
+        <p>Create bills, manage items and track sales — all in one place.</p>
+      </div>
+
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
     </div>
+
+    <!-- form side -->
+    <div class="form-side">
+      <form class="login-form" (ngSubmit)="submit()" novalidate>
+        <div class="stagger s1">
+          <span class="eyebrow">Welcome back</span>
+          <h1>Sign in to your account</h1>
+          <p class="muted">Enter your details to continue</p>
+        </div>
+
+        <div class="field stagger s2">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" name="email" id="email" placeholder=" " autocomplete="username"
+                 [(ngModel)]="model.EmailId">
+          <label for="email">Email address</label>
+        </div>
+
+        <div class="field stagger s3">
+          <i class="fa-solid fa-lock"></i>
+          <input [type]="password" name="password" id="password" placeholder=" " autocomplete="current-password"
+                 [(ngModel)]="model.Password">
+          <label for="password">Password</label>
+          <button type="button" class="eye" (click)="onClick()" tabindex="-1" aria-label="Show password">
+            <i class="fa-regular" [ngClass]="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+
+        <div class="d-flex justify-content-end stagger s4">
+          <a routerLink="/forgort-password" class="link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn stagger s5" [disabled]="loading">
+          <span *ngIf="!loading">Sign in <i class="fa-solid fa-arrow-right ms-2"></i></span>
+          <span *ngIf="loading"><span class="spinner-border spinner-border-sm me-2"></span>Signing in…</span>
+        </button>
+
+        <p class="foot stagger s6">Secure sign-in · Happy Cup Billing</p>
+      </form>
+    </div>
+  </div>
 </div>

@@ -22,6 +22,7 @@ export class AddEmployeeComponent implements OnInit {
   selectedImage: File | null = null;
   model:EmployeeModel
   isUpdate: boolean = false;
+  showPwd = false;
   imageSrc:any;
  constructor(
   private Toast:ToastNotficationService,
@@ -55,6 +56,8 @@ export class AddEmployeeComponent implements OnInit {
     
          this.isUpdate = true;
          this.model = response.data;
+         if (this.model.DOB) this.model.DOB = String(this.model.DOB).substring(0, 10);
+         if (this.model.DOJ) this.model.DOJ = String(this.model.DOJ).substring(0, 10);
 
          if (
           this.model.Photo != '' &&
@@ -250,5 +253,6 @@ export class AddEmployeeComponent implements OnInit {
   }
   onClear(){
     this.model = new EmployeeModel()
+    this.model.Role = ''
   }
 }

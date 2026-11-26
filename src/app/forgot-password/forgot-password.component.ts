@@ -12,6 +12,7 @@ import { ForgotPasswordModel } from '../Models/ForgotPasswordmodel';
 export class ForgotPasswordComponent implements OnInit {
 
   EmailId:string;
+  loading = false;
    model:ForgotPasswordModel
   constructor(
     private router:Router,
@@ -46,21 +47,23 @@ GetEmployee(){
   
 }
 async GetOTP(){
+    if(this.loading) return
     if(this.formvalidation() == true){
+      this.loading = true
       const editmod = this.preparemodel()
     let response:any = await this.service.emailidcheck(editmod).catch(err=>{
       this.toastr.showError(err.message,'')
     })
+    this.loading = false
     if(response != undefined){
       if(response.Boolval == true){
+        sessionStorage.setItem('resetEmail', this.model.EmailId)
         this.router.navigate(['/Get-OTP'])
       }else{
         this.toastr.showError(response.msg,'')
         this.model.EmailId = ''
       }
       
-    }else{
-      this.toastr.showError(response.errmsg,'')
     }
    
     }

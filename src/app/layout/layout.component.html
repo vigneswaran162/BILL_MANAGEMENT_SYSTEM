@@ -1,0 +1,48 @@
+<nav class="topbar">
+  <div class="container-fluid px-3 px-xl-5 d-flex align-items-center">
+
+    <a class="brand" [routerLink]="isAdmin ? '/DashBoard' : '/Bill'">
+      <img src="assets/logo.png" alt="" class="brand-logo" onerror="this.style.display='none'">
+      <span>Happy Cup</span>
+    </a>
+
+    <button class="burger ms-auto d-lg-none" type="button" aria-label="Menu" (click)="open = !open; $event.stopPropagation()">
+      <i class="fa-solid" [ngClass]="open ? 'fa-xmark' : 'fa-bars'"></i>
+    </button>
+
+    <div class="menu" [class.show]="open">
+      <ul class="nav-list">
+        <li *ngFor="let m of menu" class="nav-entry" [class.open]="openMenu === m.label">
+          <a *ngIf="m.link" class="nav-link-x" [routerLink]="m.link" routerLinkActive="active">
+            <i class="fa-solid {{m.icon}}"></i><span>{{m.label}}</span>
+          </a>
+
+          <ng-container *ngIf="m.children">
+            <button type="button" class="nav-link-x w-100" (click)="toggle(m.label, $event)">
+              <i class="fa-solid {{m.icon}}"></i><span>{{m.label}}</span>
+              <i class="fa-solid fa-chevron-down caret"></i>
+            </button>
+            <div class="dropdown-x" (click)="$event.stopPropagation()">
+              <a *ngFor="let c of m.children" class="dd-item" [routerLink]="c.link" routerLinkActive="active">
+                <i class="fa-solid {{c.icon}}"></i>{{c.label}}
+              </a>
+            </div>
+          </ng-container>
+        </li>
+      </ul>
+
+      <div class="user-box">
+        <span class="avatar">{{ initials }}</span>
+        <div class="user-meta">
+          <div class="name">{{ user?.EName || 'User' }}</div>
+          <div class="role">{{ user?.Role || 'guest' | titlecase }}</div>
+        </div>
+        <button class="logout" type="button" title="Log out" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i><span class="d-lg-none ms-2">Log out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="page"><router-outlet></router-outlet></main>

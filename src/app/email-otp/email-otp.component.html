@@ -1,29 +1,46 @@
-<div class="container-fluid">
-    <div class="row main-content">
-        <div class="col-md-7 content">
-            <div class="row">
-                <div class="col-md-6 p-5">
-                  <img src="../assets/OTP.svg" alt="">
-                </div>
-                <div class="col-md-6 px-5 login">
-                 
-                  <div class="row">
-                    <h2>O<span>T</span>P</h2>
-                    <div class="col-md-12 mt-3">
-                        <mat-form-field class="example-full-width" appearance="outline">
-                            <mat-label>OTP Number</mat-label>
-                            <input matInput maxlength="4" class="space-text" type="text" [(ngModel)]="model.OTP" required placeholder="Enter Your OTP" >
-                            </mat-form-field>
-                    </div>
-                    <div class="col-md-12">
-                        <button class="login-btn mt-3" (click)=" Submit()" >SUBMIT</button>
-                    </div>
-                  </div> 
-                </div>
-            </div>
+<div class="stage">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grid-bg"></span>
 
-        </div>
+  <div class="auth-card compact">
+
+    <div class="brand-side d-none d-lg-flex">
+      <div class="brand-top">
+        <img src="assets/logo.png" alt="" class="logo" onerror="this.style.display='none'">
+        <span>Happy Cup</span>
+      </div>
+      <img src="assets/OTP.svg" alt="" class="hero float">
+      <div class="brand-text">
+        <h2>Check your inbox</h2>
+        <p>Enter the 4-digit code we sent to your email.</p>
+      </div>
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
     </div>
+
+    <div class="form-side">
+      <form class="login-form" (ngSubmit)="Submit()" novalidate>
+        <a routerLink="/forgort-password" class="back-btn stagger s1"><i class="fa-solid fa-arrow-left"></i>Back</a>
+        <div class="steps stagger s1"><span class="on"></span><span class="on"></span><span class=""></span></div>
+        <div class="stagger s2">
+          <span class="eyebrow">Step 2 of 3</span>
+          <h1>Enter OTP</h1>
+          <p class="muted">We sent a 4-digit code to your email address.</p>
+        </div>
+
+        <div class="field otp-field stagger s3">
+          <input type="text" name="otp" id="otp" placeholder=" " maxlength="4" inputmode="numeric" autocomplete="one-time-code" [(ngModel)]="model.OTP">
+          <label for="otp">0000</label>
+        </div>
+
+        <button type="submit" class="login-btn stagger s4" [disabled]="loading">
+          <span *ngIf="!loading">Verify OTP <i class="fa-solid fa-circle-check ms-2"></i></span>
+          <span *ngIf="loading"><span class="spinner-border spinner-border-sm me-2"></span>Verifying…</span>
+        </button>
+        <p class="foot stagger s5">Did not get it? <a routerLink="/forgort-password" class="link">Send again</a></p>
+      </form>
+    </div>
+  </div>
 </div>
-
-
