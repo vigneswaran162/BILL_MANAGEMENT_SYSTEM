@@ -17,6 +17,7 @@ export class LayoutComponent {
   private adminMenu: NavItem[] = [
     { label: 'Dashboard', icon: 'fa-gauge-high', link: '/DashBoard' },
     { label: 'Billing', icon: 'fa-receipt', link: '/Bill' },
+    { label: 'Bill List', icon: 'fa-file-invoice', link: '/BillList' },
     {
       label: 'Masters', icon: 'fa-layer-group', children: [
         { label: 'Item list', icon: 'fa-boxes-stacked', link: '/AddItemList' },
@@ -34,6 +35,7 @@ export class LayoutComponent {
   ];
   private cashierMenu: NavItem[] = [
     { label: 'Billing', icon: 'fa-receipt', link: '/Bill' },
+    { label: 'Bill List', icon: 'fa-file-invoice', link: '/BillList' },
   ];
 
   constructor(private router: Router) {

@@ -17,6 +17,17 @@ export class GeneratebillService {
     return res
   }
 
+  // bill list actions (only these two changes are allowed on a saved bill)
+  async CancelBill(entity: any): Promise<any> {
+    this.APIUrl = API_BASE + '/api/GenBill/Cancel';
+    return await this.http.post(this.APIUrl, entity).toPromise()
+  }
+
+  async UpdatePayment(entity: any): Promise<any> {
+    this.APIUrl = API_BASE + '/api/GenBill/UpdatePayment';
+    return await this.http.post(this.APIUrl, entity).toPromise()
+  }
+
   async GetProducts(): Promise<any> {
     this.APIUrl = API_BASE + '/api/Addproducts/GetAll';
     let res = await this.http.get(this.APIUrl).toPromise()

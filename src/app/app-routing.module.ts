@@ -13,6 +13,7 @@ import { EmployeelistComponent } from './ADMIN/add-employee/employeelist/employe
 import { AddProductsListComponent } from './ADMIN/add-products/add-products-list/add-products-list.component';
 import { AddProductsComponent } from './ADMIN/add-products/add-products.component';
 import { LayoutComponent } from './layout/layout.component';
+import { BillListComponent } from './bill-list/bill-list.component';
 import { BarchartComponent } from './ADMIN/barchart/barchart.component';
 
 const routes: Routes = [
@@ -26,6 +27,7 @@ const routes: Routes = [
     children: [
       { path: 'DashBoard', component: DashBoardComponent },
       { path: 'Bill', component: GenerateBillComponent },
+      { path: 'BillList', component: BillListComponent },
       { path: 'AddItemList', component: AddProductsListComponent },
       { path: 'Add-Item/:id', component: AddProductsComponent },
       { path: 'AddProducts', redirectTo: 'Add-Item/0', pathMatch: 'full' },

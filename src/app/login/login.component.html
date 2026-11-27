@@ -34,14 +34,14 @@
 
         <div class="field stagger s2">
           <i class="fa-regular fa-envelope"></i>
-          <input type="email" name="email" id="email" placeholder=" " autocomplete="username"
+          <input type="email" name="email" id="email" placeholder="vigneswaran162@gmail.com" autocomplete="username"
                  [(ngModel)]="model.EmailId">
           <label for="email">Email address</label>
         </div>
 
         <div class="field stagger s3">
           <i class="fa-solid fa-lock"></i>
-          <input [type]="password" name="password" id="password" placeholder=" " autocomplete="current-password"
+          <input [type]="password" name="password" id="password" placeholder="123456" autocomplete="current-password"
                  [(ngModel)]="model.Password">
           <label for="password">Password</label>
           <button type="button" class="eye" (click)="onClick()" tabindex="-1" aria-label="Show password">

@@ -4,7 +4,7 @@ import { GeneratebillService } from 'src/app/service/generatebill.service';
 import { ToastNotficationService } from 'src/app/service/toast-notfication.service';
 
 interface Bill {
-  billNo: string; date: string; time?: string; paymentMode?: string; totalAmount: number; itemDet?: any[];
+  billNo: string; date: string; time?: string; paymentMode?: string; totalAmount: number; itemDet?: any[]; status?: string;
 }
 
 @Component({
@@ -20,6 +20,7 @@ export class DashBoardComponent implements OnInit, OnDestroy {
   loading = true
   ready = false                 // triggers the bar-grow animation
   bills: Bill[] = []
+  all: Bill[] = []
 
   shown = { count: 0, sales: 0, paid: 0, pending: 0 }   // animated numbers
   private raf: any
@@ -54,7 +55,8 @@ export class DashBoardComponent implements OnInit, OnDestroy {
       this.toastr.showError(err.message, this.Formname)
     })
     this.loading = false
-    this.bills = res?.Boolval ? (res.data || []) : []
+    this.all = res?.Boolval ? (res.data || []) : []
+    this.bills = this.all.filter(b => b.status !== 'Cancelled')   // cancelled bills do not count as sales
     setTimeout(() => (this.ready = true), 80)
     this.animate()
   }
