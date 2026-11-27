@@ -33,21 +33,25 @@
         </div>
 
         <div class="field stagger s2">
-          <i class="fa-regular fa-envelope"></i>
-          <input type="email" name="email" id="email" placeholder="vigneswaran162@gmail.com" autocomplete="username"
+    <label for="email">Email address</label>
+    <div class="control">
+      <i class="fa-regular fa-envelope"></i>
+      <input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="username"
                  [(ngModel)]="model.EmailId">
-          <label for="email">Email address</label>
-        </div>
+    </div>
+  </div>
 
         <div class="field stagger s3">
-          <i class="fa-solid fa-lock"></i>
-          <input [type]="password" name="password" id="password" placeholder="123456" autocomplete="current-password"
+    <label for="password">Password</label>
+    <div class="control">
+      <i class="fa-solid fa-lock"></i>
+      <input [type]="password" name="password" id="password" placeholder="Enter your password" autocomplete="current-password"
                  [(ngModel)]="model.Password">
-          <label for="password">Password</label>
-          <button type="button" class="eye" (click)="onClick()" tabindex="-1" aria-label="Show password">
+      <button type="button" class="eye" (click)="onClick()" tabindex="-1" aria-label="Show password">
             <i class="fa-regular" [ngClass]="show ? 'fa-eye-slash' : 'fa-eye'"></i>
           </button>
-        </div>
+    </div>
+  </div>
 
         <div class="d-flex justify-content-end stagger s4">
           <a routerLink="/forgort-password" class="link">Forgot password?</a>
@@ -57,6 +61,14 @@
           <span *ngIf="!loading">Sign in <i class="fa-solid fa-arrow-right ms-2"></i></span>
           <span *ngIf="loading"><span class="spinner-border spinner-border-sm me-2"></span>Signing in…</span>
         </button>
+
+        
+        <div class="demo stagger s6">
+          <div class="demo-title"><span><i class="fa-solid fa-flask me-2"></i>Demo account</span><small>for testing only</small></div>
+          <div class="demo-row"><span>Email</span><code>{{ demo.email }}</code></div>
+          <div class="demo-row"><span>Password</span><code>{{ demo.password }}</code></div>
+          <button type="button" class="demo-use" (click)="fillDemo()"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Use demo login</button>
+        </div>
 
         <p class="foot stagger s6">Secure sign-in · Happy Cup Billing</p>
       </form>

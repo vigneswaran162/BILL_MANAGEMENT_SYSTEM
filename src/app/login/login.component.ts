@@ -17,6 +17,9 @@ password:string;
 show = false;
 loading = false;
 
+// shown on the login page because this is a demo site
+demo = { email: 'vigneswaran162@gmail.com', password: '123456' }
+
 
 
   constructor(
@@ -83,6 +86,11 @@ preparemodel(){
       }
     }
   }
+}
+
+fillDemo() {
+  this.model.EmailId = this.demo.email
+  this.model.Password = this.demo.password
 }
 
 async submit() {

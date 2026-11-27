@@ -30,9 +30,11 @@
         </div>
 
         <div class="field otp-field stagger s3">
-          <input type="text" name="otp" id="otp" placeholder=" " maxlength="4" inputmode="numeric" autocomplete="one-time-code" [(ngModel)]="model.OTP">
-          <label for="otp">0000</label>
-        </div>
+    <label for="otp">One-time password</label>
+    <div class="control">
+      <input type="text" name="otp" id="otp" placeholder="0000" maxlength="4" inputmode="numeric" autocomplete="one-time-code" [(ngModel)]="model.OTP">
+    </div>
+  </div>
 
         <button type="submit" class="login-btn stagger s4" [disabled]="loading">
           <span *ngIf="!loading">Verify OTP <i class="fa-solid fa-circle-check ms-2"></i></span>
