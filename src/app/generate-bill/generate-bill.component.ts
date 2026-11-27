@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { GenerateBillModel } from '../Models/Generatebilmodel';
 import { ToastNotficationService } from '../service/toast-notfication.service';
 import { GeneratebillService } from '../service/generatebill.service';
@@ -23,9 +24,18 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
   view: 'menu' | 'bill' = 'menu';   // which pane is visible on small screens
   private timer: any;
 
+  // receipt preview (shown in the page, so the browser never blocks it)
+  receiptUrl: SafeResourceUrl | null = null
+  receiptName = ''
+  private rawUrl = ''
+  private pdfDoc: any
+  @ViewChild('rcpt') rcpt: ElementRef<HTMLIFrameElement>
+
   constructor(
     private toastr: ToastNotficationService,
     private service: GeneratebillService,
+    private sanitizer: DomSanitizer,
+    private zone: NgZone,
   ) { }
 
   ngOnInit(): void {
@@ -36,6 +46,22 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     clearInterval(this.timer)
+    this.closeReceipt()
+  }
+
+  closeReceipt() {
+    if (this.rawUrl) URL.revokeObjectURL(this.rawUrl)
+    this.rawUrl = ''
+    this.receiptUrl = null
+  }
+
+  printReceipt() {
+    const w = this.rcpt?.nativeElement?.contentWindow
+    if (w) { w.focus(); w.print() } else { this.downloadReceipt() }
+  }
+
+  downloadReceipt() {
+    this.pdfDoc?.download(this.receiptName || 'bill.pdf')
   }
 
   loadForm() {
@@ -222,13 +248,11 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
     const editedMod = this.preparemodel();
     editedMod.CreatedBy = 'vignesh';
     editedMod.OpsType = 'S';
-    // open the tab now (inside the click) so the browser doesn't block the pdf popup
-    const win = window.open('', '_blank');
     const receipt = JSON.parse(JSON.stringify(this.model));
-    this.CRUD(editedMod, receipt, win);
+    this.CRUD(editedMod, receipt);
   }
 
-  async CRUD(_model: GenerateBillModel, receipt?: any, win?: Window | null) {
+  async CRUD(_model: GenerateBillModel, receipt?: any) {
     this.saving = true
     let response: any = await this.service.CRUD(_model).catch((err) => {
       this.toastr.showError(err.message, '');
@@ -236,10 +260,9 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
     this.saving = false
     if (response != undefined && response.Boolval == true) {
       this.toastr.showSuccess('Bill saved', '')
-      if (receipt) this.generatePDF(receipt, win)
+      if (receipt) this.generatePDF(receipt)
       this.loadForm()
     } else {
-      win?.close()
       if (response != undefined) this.toastr.showError(response.returnerror, '');
     }
   }
@@ -249,7 +272,7 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
   }
 
   // Invoice-style PDF (A5): cream page, cup logo, item table, totals box and footer
-  generatePDF(bill: any, win?: Window | null) {
+  generatePDF(bill: any) {
     const INK = '#7a2a25', MULBERRY = '#93332d', CREAM = '#fff4dc', BOX = '#f3d49a', MUTED = '#806a5c';
     const money = (n: any) => Number(n || 0).toFixed(2);
     const items = (bill.ItemDet || []).filter((i: any) => i.ItemName);
@@ -382,8 +405,15 @@ export class GenerateBillComponent implements OnInit, OnDestroy {
       }),
     };
 
-    const pdf = pdfMake.createPdf(docDefinition);
-    if (win) { pdf.open({}, win) } else { pdf.open() }
+    this.pdfDoc = pdfMake.createPdf(docDefinition);
+    this.receiptName = `bill-${bill.BillNo || 'receipt'}.pdf`
+    this.pdfDoc.getBlob((blob: Blob) => {
+      this.zone.run(() => {
+        this.closeReceipt()
+        this.rawUrl = URL.createObjectURL(blob)
+        this.receiptUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl)
+      })
+    })
   }
 
 }
