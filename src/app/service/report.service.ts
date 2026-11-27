@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { API_BASE } from './api.config';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -10,7 +11,7 @@ export class ReportService {
 
 
   async DateWiseReport(from:any,to:any){
-    this.APIUrl = 'http://localhost:4000/api/Report/GetReportDateWise?FromDate='+ from+'&ToDate=' +to;
+    this.APIUrl = API_BASE + '/api/Report/GetReportDateWise?FromDate='+ from+'&ToDate=' +to;
     let res = await this.http.get(this.APIUrl).toPromise()
     return res
   }

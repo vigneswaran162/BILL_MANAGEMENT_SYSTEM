@@ -1,26 +1,133 @@
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-8">
-            <div echarts [options]="option1" class="bar-1"></div>
-        </div>
-        <div class="col-md-4">
-            <mat-form-field>
-                <mat-label>Enter a date range</mat-label>
-                <mat-date-range-input [rangePicker]="picker">
-                  <input matStartDate [(ngModel)]="startDate" placeholder="Start date" (dateChange)="handleDateChange($event)">
-                  <input matEndDate [(ngModel)]="endDate"  placeholder="End date">
-                </mat-date-range-input>
-                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                <mat-date-range-picker #picker ></mat-date-range-picker>
-              </mat-form-field>
-              
-              
-        </div>
-        <div class="col-md-6 ">
-            <div echarts [options]="option" class="bar-1"></div>
-        </div>
-        <div class="col-md-6 ">
-            <div echarts [options]="option2" class="bar-1"></div>
-        </div>
+<div class="page-head">
+  <div class="container-fluid px-3 px-xl-5 d-flex flex-wrap gap-3 align-items-center justify-content-between">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-chart-column me-2"></i>Analytics</h1>
+      <p class="page-sub mb-0">Live sales overview for Happy Cup</p>
     </div>
+    <span class="live"><i></i>Live</span>
+  </div>
+</div>
+
+<div class="container-fluid px-3 px-xl-5 pb-5">
+
+  <!-- KPI cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3" style="--i:0">
+      <div class="kpi k1">
+        <span class="ic"><i class="fa-solid fa-sun"></i></span>
+        <div><div class="lbl">Today revenue</div><div class="val">₹ {{ shown.todayRevenue | number:'1.0-0' }}</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3" style="--i:1">
+      <div class="kpi k2">
+        <span class="ic"><i class="fa-solid fa-mug-hot"></i></span>
+        <div><div class="lbl">Items sold today</div><div class="val">{{ shown.todayQty | number:'1.0-0' }}</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3" style="--i:2">
+      <div class="kpi k3">
+        <span class="ic"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+        <div><div class="lbl">Revenue (range)</div><div class="val">₹ {{ shown.rangeRevenue | number:'1.0-0' }}</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3" style="--i:3">
+      <div class="kpi k4">
+        <span class="ic"><i class="fa-solid fa-gauge-high"></i></span>
+        <div><div class="lbl">Average / day</div><div class="val">₹ {{ shown.avgDay | number:'1.0-0' }}</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- REVENUE BY DAY -->
+    <div class="col-xl-7" style="--i:4">
+      <div class="card a-card">
+        <div class="card-header">
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+            <span><i class="fa-solid fa-calendar-days me-2"></i>Revenue by day</span>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <div class="seg">
+                <button type="button" [class.on]="range === 'today'" (click)="setRange('today')">Today</button>
+                <button type="button" [class.on]="range === '7'" (click)="setRange('7')">7 days</button>
+                <button type="button" [class.on]="range === '30'" (click)="setRange('30')">30 days</button>
+              </div>
+              <input type="date" class="form-control form-control-sm date" [(ngModel)]="fromDate" [max]="toDate" (change)="onCustom()">
+              <input type="date" class="form-control form-control-sm date" [(ngModel)]="toDate" [min]="fromDate" [max]="today" (change)="onCustom()">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr><th style="width:130px">Date</th><th>Revenue</th><th class="text-end" style="width:120px">Amount</th><th style="width:90px">vs avg</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let d of days; let i = index" class="row-in" [style.--d]="i * 60 + 'ms'">
+                <td class="text-nowrap fw-semibold">{{ d.date | date:'dd MMM, EEE' }}
+                  <span *ngIf="d.date === bestDay?.date" class="best" title="Best day"><i class="fa-solid fa-crown"></i></span>
+                </td>
+                <td>
+                  <div class="bar"><span [style.width.%]="pct(d.amount, maxDay)" [style.transition-delay]="i * 60 + 'ms'"></span></div>
+                </td>
+                <td class="text-end fw-bold">₹ {{ d.amount | number:'1.0-2' }}</td>
+                <td>
+                  <span class="trend" [class.up]="d.amount >= avgDay" [class.down]="d.amount < avgDay">
+                    <i class="fa-solid" [ngClass]="d.amount >= avgDay ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'"></i>
+                    {{ avgDay ? ((d.amount - avgDay) / avgDay * 100 | number:'1.0-0') : 0 }}%
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="!days.length">
+                <td colspan="4" class="empty">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <div>{{ loading ? 'Loading…' : 'No sales in this period' }}</div>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot *ngIf="days.length">
+              <tr>
+                <td colspan="2" class="text-end fw-semibold">Total</td>
+                <td class="text-end fw-bold">₹ {{ rangeRevenue | number:'1.0-2' }}</td><td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODAY ITEMS -->
+    <div class="col-xl-5" style="--i:5">
+      <div class="card a-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="fa-solid fa-ranking-star me-2"></i>Today's top items</span>
+          <span class="text-muted small">{{ items.length }} item{{ items.length === 1 ? '' : 's' }}</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead><tr><th style="width:46px">#</th><th>Item</th><th class="text-end">Qty</th><th class="text-end">Revenue</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let it of items; let i = index" class="row-in" [style.--d]="i * 70 + 'ms'">
+                <td><span class="rank" [ngClass]="'r' + (i < 3 ? i + 1 : 0)">{{ i + 1 }}</span></td>
+                <td style="min-width:150px">
+                  <div class="fw-semibold">{{ it.name }}</div>
+                  <div class="bar thin"><span [style.width.%]="pct(it.amount, maxItem)" [style.transition-delay]="i * 70 + 'ms'"></span></div>
+                </td>
+                <td class="text-end">{{ it.qty }}</td>
+                <td class="text-end fw-bold">₹ {{ it.amount | number:'1.0-2' }}</td>
+              </tr>
+              <tr *ngIf="!items.length">
+                <td colspan="4" class="empty">
+                  <i class="fa-solid fa-mug-saucer"></i>
+                  <div>No sales yet today</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>

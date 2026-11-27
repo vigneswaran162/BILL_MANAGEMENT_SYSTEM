@@ -1,3 +1,4 @@
+import { API_BASE } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -14,7 +15,7 @@ export class LoginAuthService {
     const token = localStorage.getItem('token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-    this.APIUrl = 'http://localhost:4000/api/login/verifytoken';
+    this.APIUrl = API_BASE + '/api/login/verifytoken';
     let res = await this.http.get(this.APIUrl, { headers }).toPromise()
     return res
   }
@@ -22,7 +23,7 @@ export class LoginAuthService {
   
 
 async GetAuth(entity:any): Promise<any> {
-  this.APIUrl = 'http://localhost:4000/api/login/Auth';
+  this.APIUrl = API_BASE + '/api/login/Auth';
   let headers = new HttpHeaders({
     'content-Type': 'application/json',
     Accept: 'application/json',

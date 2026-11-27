@@ -1,4 +1,5 @@
 import { HttpClient ,HttpHeaders} from '@angular/common/http';
+import { API_BASE } from './api.config';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -9,13 +10,13 @@ export class ForgotpasswordService {
   constructor(private http:HttpClient) { }
   
   async GetAll(): Promise<any> {
-    this.APIUrl = 'http://localhost:4000/api/Employee/GetAll';
+    this.APIUrl = API_BASE + '/api/Employee/GetAll';
     let res = await this.http.get(this.APIUrl).toPromise()
     return res
 }
 
   async emailidcheck(entity:any){
-    this.APIUrl = 'http://localhost:4000/api/password/ForgotPassword';
+    this.APIUrl = API_BASE + '/api/password/ForgotPassword';
 
     let headers = new HttpHeaders({
       'content-Type': 'application/json',
@@ -28,7 +29,7 @@ export class ForgotpasswordService {
     return res;
   }
   async OTPcheck(entity:any){
-    this.APIUrl = 'http://localhost:4000/api/password/OTPCheck';
+    this.APIUrl = API_BASE + '/api/password/OTPCheck';
 
     let headers = new HttpHeaders({
       'content-Type': 'application/json',
@@ -42,7 +43,7 @@ export class ForgotpasswordService {
   }
 
   async ResetPassword(entity:any){
-    this.APIUrl = 'http://localhost:4000/api/password/ResetPassword';
+    this.APIUrl = API_BASE + '/api/password/ResetPassword';
 
     let headers = new HttpHeaders({
       'content-Type': 'application/json',

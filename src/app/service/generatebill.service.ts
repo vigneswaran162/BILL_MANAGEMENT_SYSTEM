@@ -1,3 +1,4 @@
+import { API_BASE } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -9,37 +10,44 @@ export class GeneratebillService {
   constructor(private http:HttpClient) { }
 
 
+  // all saved bills (existing endpoint) - used by the dashboard summary
+  async GetAllBills(): Promise<any> {
+    this.APIUrl = API_BASE + '/api/GenBill/GetAll';
+    let res = await this.http.get(this.APIUrl).toPromise()
+    return res
+  }
+
   async GetProducts(): Promise<any> {
-    this.APIUrl = 'http://localhost:4000/api/Addproducts/GetAll';
+    this.APIUrl = API_BASE + '/api/Addproducts/GetAll';
     let res = await this.http.get(this.APIUrl).toPromise()
     return res
 }
 
 async GetBillNo(Formname:any): Promise<any> {
-  this.APIUrl = 'http://localhost:4000/api/GenBill/BillNo?Formname='+Formname;
+  this.APIUrl = API_BASE + '/api/GenBill/BillNo?Formname='+Formname;
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
 async GetBillReport(BillNo:any){
-  this.APIUrl = 'http://localhost:4000/api/GenBill/GetBillReport?BillNo='+BillNo;
+  this.APIUrl = API_BASE + '/api/GenBill/GetBillReport?BillNo='+BillNo;
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
 async GetSaleReport(){
-  this.APIUrl = 'http://localhost:4000/api/GenBill/DaySaleReport';
+  this.APIUrl = API_BASE + '/api/GenBill/DaySaleReport';
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
 
 async RevenuWiseReport(from:any,to:any){
-  this.APIUrl = 'http://localhost:4000/api/GenBill/RevenueWiseReport?FROMDATE='+ from+'&ToDate=' +to;
+  this.APIUrl = API_BASE + '/api/GenBill/RevenueWiseReport?FROMDATE='+ from+'&ToDate=' +to;
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
 
 async CRUD(entity:any): Promise<any> {
   if (entity.OpsType == "S") {
-    this.APIUrl = 'http://localhost:4000/api/GenBill/Insert';
+    this.APIUrl = API_BASE + '/api/GenBill/Insert';
   }
 
   let headers = new HttpHeaders({

@@ -92,7 +92,7 @@ export class AddProductsListComponent implements OnInit {
       text: 'This cannot be undone.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e5484d',
+      confirmButtonColor: '#a6473f',
       confirmButtonText: 'Delete',
     })
     if (!ok.isConfirmed) return

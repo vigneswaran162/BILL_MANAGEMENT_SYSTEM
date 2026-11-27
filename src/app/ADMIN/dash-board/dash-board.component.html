@@ -1,18 +1,129 @@
-<div class="page-head">
-  <div class="container-fluid px-3 px-xl-5">
-    <h1 class="page-title">Welcome back, {{ name }}</h1>
-    <p class="page-sub mb-0">What would you like to do today?</p>
-  </div>
-</div>
+<div class="container-fluid px-3 px-xl-5 py-4">
 
-<div class="container-fluid px-3 px-xl-5 pb-5">
-  <div class="row g-3 g-xl-4">
-    <div class="col-12 col-sm-6 col-xl-3" *ngFor="let c of cards">
-      <a class="tile" [routerLink]="c.link" [ngClass]="c.tone">
-        <span class="tile-icon"><i class="fa-solid {{c.icon}}"></i></span>
-        <div class="tile-title">{{ c.title }}</div>
-        <div class="tile-text">{{ c.text }}</div>
-        <span class="tile-go">Open <i class="fa-solid fa-arrow-right ms-1"></i></span>
+  <!-- heading -->
+  <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4 fade-up">
+    <div>
+      <h1 class="title">Welcome, {{ name }}</h1>
+      <p class="sub mb-0">Here is how Happy Cup is doing · {{ today | date:'EEEE, dd MMMM yyyy' }}</p>
+    </div>
+    <a routerLink="/Bill" class="btn btn-primary px-4"><i class="fa-solid fa-plus me-2"></i>New bill</a>
+  </div>
+
+  <!-- stat cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3 fade-up" style="--i:1">
+      <div class="stat s-mulberry">
+        <span class="s-ic"><i class="fa-solid fa-file-invoice"></i></span>
+        <div class="s-lbl">Total bills</div>
+        <div class="s-val">{{ shown.count | number:'1.0-0' }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up" style="--i:2">
+      <div class="stat s-tangerine">
+        <span class="s-ic"><i class="fa-solid fa-sack-dollar"></i></span>
+        <div class="s-lbl">Total sales</div>
+        <div class="s-val">₹ {{ shown.sales | number:'1.0-0' }}</div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up" style="--i:3">
+      <div class="stat s-leaves">
+        <span class="s-ic"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="s-lbl">Paid amount</div>
+        <div class="s-val">₹ {{ shown.paid | number:'1.0-0' }}</div>
+        <div class="s-note">{{ paidPct }}% of sales</div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up" style="--i:4">
+      <div class="stat s-cream">
+        <span class="s-ic"><i class="fa-solid fa-hourglass-half"></i></span>
+        <div class="s-lbl">Pending amount</div>
+        <div class="s-val">₹ {{ shown.pending | number:'1.0-0' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+
+    <!-- monthly revenue -->
+    <div class="col-lg-7 fade-up" style="--i:5">
+      <div class="card panel">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="p-title"><i class="fa-solid fa-chart-column me-2"></i>Monthly revenue</span>
+          <span class="small text-muted">Last 6 months</span>
+        </div>
+        <div class="card-body">
+          <div class="mchart">
+            <div class="mcol" *ngFor="let m of months; let i = index">
+              <span class="mval">{{ m.amount ? ('₹' + (m.amount | number:'1.0-0')) : '' }}</span>
+              <div class="mtrack">
+                <span class="mbar" [class.cur]="i === months.length - 1" [style.height.%]="h(m.amount, maxMonth)" [style.transition-delay]="i * 90 + 'ms'"></span>
+              </div>
+              <span class="mlbl">{{ m.label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- sales overview -->
+    <div class="col-lg-5 fade-up" style="--i:6">
+      <div class="card panel">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="p-title"><i class="fa-solid fa-wallet me-2"></i>Sales overview</span>
+          <span class="small text-muted">By payment mode</span>
+        </div>
+        <div class="card-body">
+          <div class="mode" *ngFor="let m of modes; let i = index">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <span class="mode-name"><i class="fa-solid {{m.icon}} me-2"></i>{{ m.label }}
+                <small class="text-muted ms-1">{{ m.count }} bill{{ m.count === 1 ? '' : 's' }}</small></span>
+              <span class="mode-amt">₹ {{ m.amount | number:'1.0-0' }}</span>
+            </div>
+            <div class="track"><span class="fill" [ngClass]="'t-' + m.tone" [style.width.%]="ready ? m.pct : 0" [style.transition-delay]="i * 120 + 'ms'"></span></div>
+            <div class="pct">{{ m.pct }}%</div>
+          </div>
+          <div class="empty-note" *ngIf="!totalBills && !loading">No bills yet — your overview appears here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- recent bills -->
+  <div class="card panel mb-4 fade-up" style="--i:7">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span class="p-title"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recent bills</span>
+      <a routerLink="/Report" class="small fw-semibold">View all <i class="fa-solid fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr><th>Bill no</th><th>Date</th><th class="text-center">Items</th><th>Payment</th><th>Status</th><th class="text-end">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of recent; let i = index" class="row-in" [style.--d]="i * 60 + 'ms'">
+            <td><span class="code">{{ b.billNo }}</span></td>
+            <td class="text-nowrap">{{ b.date | date:'dd MMM yyyy' }} <span class="text-muted small">{{ b.time }}</span></td>
+            <td class="text-center">{{ lines(b) }}</td>
+            <td class="text-uppercase small fw-semibold">{{ b.paymentMode || '—' }}</td>
+            <td><span class="status" [ngClass]="statusOf(b) === 'Paid' ? 'paid' : 'pending'">{{ statusOf(b) }}</span></td>
+            <td class="text-end amt">₹ {{ b.totalAmount | number:'1.2-2' }}</td>
+          </tr>
+          <tr *ngIf="!recent.length">
+            <td colspan="6" class="empty"><i class="fa-regular fa-folder-open"></i><div>{{ loading ? 'Loading…' : 'No bills yet' }}</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- quick links -->
+  <h2 class="qt fade-up" style="--i:8">Quick actions</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-xl-2 fade-up" *ngFor="let c of cards; let i = index" [style.--i]="9 + i">
+      <a class="quick" [routerLink]="c.link">
+        <span class="q-ic"><i class="fa-solid {{c.icon}}"></i></span>
+        <span class="q-t">{{ c.title }}</span>
+        <span class="q-s">{{ c.text }}</span>
       </a>
     </div>
   </div>

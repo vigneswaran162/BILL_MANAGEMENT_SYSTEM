@@ -1,4 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { API_BASE } from './api.config';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -10,12 +11,12 @@ export class EmployeeDetailsService {
 
 
 async GetAll(): Promise<any> {
-    this.APIUrl = 'http://localhost:4000/api/Employee/GetAll';
+    this.APIUrl = API_BASE + '/api/Employee/GetAll';
     let res = await this.http.get(this.APIUrl).toPromise()
     return res
 }
 async GetById(id:any): Promise<any> {
-  this.APIUrl = 'http://localhost:4000/api/Employee/GetById?EmployeeNo='+id;
+  this.APIUrl = API_BASE + '/api/Employee/GetById?EmployeeNo='+id;
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
@@ -31,13 +32,13 @@ async CRUD(entity:any): Promise<any> {
   };
 
   if (entity.OpsType == "S") {
-    this.APIUrl = 'http://localhost:4000/api/Employee/Insert';
+    this.APIUrl = API_BASE + '/api/Employee/Insert';
   }
   else if (entity.OpsType == "U") {
-    this.APIUrl = 'http://localhost:4000/api/Employee/Update';
+    this.APIUrl = API_BASE + '/api/Employee/Update';
   }
   else if (entity.OpsType == "V") {
-    this.APIUrl = 'http://localhost:4000/api/Employee/Delete';
+    this.APIUrl = API_BASE + '/api/Employee/Delete';
   }
 
   let resp = await this.http.post<any>(this.APIUrl, entity, options).toPromise();

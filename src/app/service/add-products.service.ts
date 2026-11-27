@@ -1,3 +1,4 @@
+import { API_BASE } from './api.config';
 import { Injectable  } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -10,25 +11,25 @@ export class AddProductsService {
 
 
 async GetAll(): Promise<any> {
-    this.APIUrl = 'http://localhost:4000/api/Addproducts/GetAll';
+    this.APIUrl = API_BASE + '/api/Addproducts/GetAll';
     let res = await this.http.get(this.APIUrl).toPromise()
     return res
 }
 async GetById(id:any): Promise<any> {
-  this.APIUrl = 'http://localhost:4000/api/Addproducts/GetById?ItemName='+id;
+  this.APIUrl = API_BASE + '/api/Addproducts/GetById?ItemName='+id;
   let res = await this.http.get(this.APIUrl).toPromise()
   return res
 }
 
 async CRUD(entity:any): Promise<any> {
   if (entity.OpsType == "S") {
-    this.APIUrl = 'http://localhost:4000/api/Addproducts/Insert';
+    this.APIUrl = API_BASE + '/api/Addproducts/Insert';
   }
   else if (entity.OpsType == "U") {
-    this.APIUrl = 'http://localhost:4000/api/Addproducts/Update';
+    this.APIUrl = API_BASE + '/api/Addproducts/Update';
   }
   else if (entity.OpsType == "V") {
-    this.APIUrl = 'http://localhost:4000/api/Addproducts/Delete';
+    this.APIUrl = API_BASE + '/api/Addproducts/Delete';
   }
   let headers = new HttpHeaders({
     'content-Type': 'application/json',
